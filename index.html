@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>For Diva</title>
+<style>
+:root{--bg1:#1b0d2e;--bg2:#3b1a5c;--lav:#c9a7ff;--purp:#8e4dff;--pink:#ff8ad8;--txt:#f6eeff;--mut:#cbb8e8}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--txt);background:radial-gradient(circle at 30% 20%,var(--bg2),var(--bg1) 70%);min-height:100vh;overflow-x:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.stage{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 24px 32px;gap:16px;position:relative;z-index:2}
+.step{display:none;flex-direction:column;align-items:center;gap:14px;width:100%}
+.step.show{display:flex}
+.mascot{width:130px;height:120px;position:relative}
+.blob{width:110px;height:100px;position:absolute;left:10px;top:6px;background:radial-gradient(circle at 35% 30%,#f0d9ff,#8e4dff 70%);border-radius:50% 50% 45% 45%/60% 60% 40% 40%;animation:bob 2s ease-in-out infinite;box-shadow:0 0 30px rgba(255,138,216,.5)}
+.blob::before,.blob::after{content:"";position:absolute;top:58%;width:16px;height:9px;background:var(--pink);opacity:.7;border-radius:50%}
+.blob::before{left:14%}.blob::after{right:14%}
+.eye{position:absolute;top:36%;width:12px;height:16px;background:#1b0d2e;border-radius:50%;animation:blink 4s infinite}
+.eye::after{content:"";position:absolute;top:2px;left:2px;width:4px;height:4px;background:#fff;border-radius:50%}
+.eye.l{left:30%}.eye.r{right:30%}
+.mouth{position:absolute;left:50%;top:58%;width:18px;height:9px;border-bottom:3px solid #1b0d2e;border-radius:0 0 20px 20px;transform:translateX(-50%)}
+.blob.happy .mouth{width:30px;height:18px;background:#1b0d2e;border-radius:0 0 30px 30px}
+.blob.shake{animation:shake .45s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes shake{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+h1{font-size:clamp(26px,7vw,44px);margin:0;font-weight:700;line-height:1.15;max-width:18ch}
+.sub{color:var(--mut);margin:0;min-height:1.5em;font-size:16px;max-width:32ch}
+.btns{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.btns.col{flex-direction:column}
+button.yes,button.no{font-size:18px;font-weight:700;padding:14px 34px;border-radius:999px;border:0;cursor:pointer;transition:transform .25s}
+.yes{background:linear-gradient(135deg,var(--purp),var(--pink));color:#fff;box-shadow:0 10px 30px rgba(142,77,255,.45)}
+.yes:active{transform:scale(.96)}
+.no{background:rgba(255,255,255,.12);color:var(--txt);border:1px solid rgba(255,255,255,.25);z-index:4}
+.no.away{position:fixed;transition:left .25s ease,top .25s ease}
+.pick{background:rgba(201,167,255,.16);color:var(--txt);border:1px solid var(--lav);font-size:16px;padding:12px 22px;border-radius:18px;cursor:pointer;min-width:250px;display:flex;flex-direction:column;gap:2px;align-items:center}
+.pick small{color:var(--mut);font-size:13px;font-weight:400}
+.pick:active{transform:scale(.97)}
+.note{font-size:12px;color:var(--mut);opacity:.75;margin-top:10px;max-width:34ch}
+.float{position:fixed;bottom:-40px;pointer-events:none;z-index:1;opacity:.7;animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-110vh) rotate(40deg)}}
+.burst{position:fixed;pointer-events:none;z-index:5;font-size:26px;animation:burst 1.2s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) scale(.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<main class="stage">
+  <section class="step show" id="ask">
+    <div class="mascot" data-m></div>
+    <h1 id="q">Diva, will you go on a date with me?</h1>
+    <p class="sub" id="sub">Tonight's screening: one movie, one question. Bring popcorn and your best Interstellar face.</p>
+    <div class="btns">
+      <button class="yes" id="yes">Yes</button>
+      <button class="no" id="no">No</button>
+    </div>
+    <p class="note">Your answers come straight to me, so I'll know what you pick.</p>
+  </section>
+
+  <section class="step" id="movie">
+    <div class="mascot" data-m></div>
+    <h1>Pick the movie. I'm rooting for you.</h1>
+    <p class="sub">Be honest, diva, you saw this coming. Your call on the movie, obviously.</p>
+    <div class="btns col">
+      <button class="pick" data-pick="Interstellar">Interstellar<small>Two hours 49 min, and worth every minute</small></button>
+      <button class="pick" data-pick="K3G">K3G<small>Big families, bigger feelings</small></button>
+      <button class="pick" data-pick="How to Lose a Guy in 10 Days">How to Lose a Guy in 10 Days<small>Don't judge it by the title</small></button>
+      <button class="pick" data-pick="Main Hoon Na">Main Hoon Na<small>A school, a secret mission, a crush</small></button>
+      <button class="pick" data-pick="Om Shanti Om">Om Shanti Om<small>Reincarnation, but make it dazzling</small></button>
+      <button class="pick" data-pick="Golmaal: Fun Unlimited">Golmaal (2006)<small>Classic chaos, classic laughs</small></button>
+      <button class="pick" data-pick="Golmaal 3">Golmaal 3<small>Chaos, with more of you in it</small></button>
+      <button class="pick" data-pick="Welcome">Welcome<small>Old-school comedy, zero dull moments</small></button>
+      <button class="pick" data-pick="Harry Potter and the Sorcerer's Stone">Harry Potter 1<small>Your Hogwarts letter is in the post</small></button>
+    </div>
+  </section>
+
+  <section class="step" id="when">
+    <div class="mascot" data-m></div>
+    <h1>When does the movie start on the 19th?</h1>
+    <p class="sub">We start on the 19th and keep going until the credits roll.</p>
+    <div class="btns col">
+      <button class="pick" data-pick="Sat 19 Dec, start 9:30 PM IST (8 AM LA)">9:30 PM IST<small>Sat 19 Dec · 8 AM in LA</small></button>
+      <button class="pick" data-pick="Sat 19 Dec, start 10 PM IST (8:30 AM LA)">10 PM IST<small>Sat 19 Dec · 8:30 AM in LA</small></button>
+      <button class="pick" data-pick="Sat 19 Dec, start 10:30 PM IST (9 AM LA)">10:30 PM IST<small>Sat 19 Dec · 9 AM in LA</small></button>
+    </div>
+    <p class="note">Each option shows your time and hers.</p>
+  </section>
+
+  <section class="step" id="india">
+    <div class="mascot" data-m></div>
+    <h1>Diva, want a second date?</h1>
+    <p class="sub">Sunday, 9 AM to 1 PM IST. Say no and I'll still be your biggest fan, just with fewer snacks.</p>
+    <div class="btns col">
+      <button class="pick" data-yes="1">Yes, obviously<small>Pick your Sunday movie, queen</small></button>
+      <button class="pick" data-reply="No worries, diva. The first date was still a standing ovation.">Not this time<small>No hard feelings, I'll still stan you</small></button>
+    </div>
+  </section>
+
+  <section class="step" id="movie2">
+    <div class="mascot" data-m></div>
+    <h1>Sunday: your second movie.</h1>
+    <p class="sub">Sun 20 Dec, 9 AM to 1 PM IST (Sat 19 Dec, 7:30 to 11:30 PM LA).</p>
+    <div class="btns col">
+      <button class="pick" data-pick="Interstellar">Interstellar<small>Two hours 49 min, and worth every minute</small></button>
+      <button class="pick" data-pick="K3G">K3G<small>Big families, bigger feelings</small></button>
+      <button class="pick" data-pick="How to Lose a Guy in 10 Days">How to Lose a Guy in 10 Days<small>Don't judge it by the title</small></button>
+      <button class="pick" data-pick="Main Hoon Na">Main Hoon Na<small>A school, a secret mission, a crush</small></button>
+      <button class="pick" data-pick="Om Shanti Om">Om Shanti Om<small>Reincarnation, but make it dazzling</small></button>
+      <button class="pick" data-pick="Golmaal: Fun Unlimited">Golmaal (2006)<small>Classic chaos, classic laughs</small></button>
+      <button class="pick" data-pick="Golmaal 3">Golmaal 3<small>Chaos, with more of you in it</small></button>
+      <button class="pick" data-pick="Welcome">Welcome<small>Old-school comedy, zero dull moments</small></button>
+      <button class="pick" data-pick="Harry Potter and the Sorcerer's Stone">Harry Potter 1<small>Your Hogwarts letter is in the post</small></button>
+    </div>
+  </section>
+
+  <section class="step" id="done">
+    <div class="mascot" data-m></div>
+    <h1 id="doneMsg"></h1>
+    <p class="sub">Saturday is yours to name.</p>
+  </section>
+</main>
+
+<script>
+// Sends a short message to a private ntfy.sh topic, which pushes to the ntfy app on your phone.
+const NTFY_TOPIC = "diva-picks-7kq2x9";
+function notify(msg) {
+  try {
+    fetch("https://ntfy.sh/" + NTFY_TOPIC, { method: "POST", body: msg, keepalive: true }).catch(() => {});
+  } catch (e) {}
+}
+
+const MASCOT = '<div class="blob"><span class="eye l"></span><span class="eye r"></span><span class="mouth"></span></div>';
+document.querySelectorAll("[data-m]").forEach(m => m.innerHTML = MASCOT);
+
+const gif = src => `<img src="${src}" alt="" width="130" height="120" style="display:block;margin:auto">`;
+const NO_LINES = ["Wrong button. Time is relative, but this one definitely isn't the answer.", "Running like a Golmaal chase scene. Very on-brand.", "Okay, this is a very Om Shanti Om-level dramatic exit. Not allowed.", "Fine. The door is open. You can say no and I'll still be glad we tried."];
+
+const $ = id => document.getElementById(id);
+const subEl = $("sub"), yesEl = $("yes"), noEl = $("no");
+const doneMsg = $("doneMsg");
+let tries = 0, movieChoice = "", timeChoice = "", movie2Choice = "";
+const MAX_DODGES = 4;
+
+function showStep(el) {
+  document.querySelectorAll(".step").forEach(s => s.classList.toggle("show", s === el));
+}
+
+function dodge() {
+  const w = noEl.offsetWidth, h = noEl.offsetHeight;
+  noEl.classList.add("away");
+  noEl.style.left = (Math.random() * (innerWidth - w - 16) + 8) + "px";
+  noEl.style.top = (Math.random() * (innerHeight - h - 16) + 8) + "px";
+}
+
+noEl.addEventListener("pointerdown", e => {
+  if (tries < MAX_DODGES) {
+    e.preventDefault();
+    subEl.textContent = NO_LINES[Math.min(tries, NO_LINES.length - 1)];
+    tries++;
+    yesEl.style.transform = `scale(${1 + tries * 0.08})`;
+    document.querySelector("#ask .mascot").innerHTML = gif("shy.gif");
+    dodge();
+  }
+});
+
+noEl.addEventListener("click", () => {
+  if (tries >= MAX_DODGES) {
+    subEl.textContent = NO_LINES[NO_LINES.length - 1];
+    noEl.textContent = "Noted";
+    noEl.disabled = true;
+    yesEl.style.transform = "";
+    notify("Diva declined the date (after " + tries + " dodges).");
+  }
+});
+
+function confetti() {
+  const emojis = ["\u{1F49C}", "\u{1FA77}", "\u{1F497}", "✨", "\u{1F3AC}"];
+  for (let i = 0; i < 40; i++) {
+    const f = document.createElement("span");
+    f.className = "float";
+    f.textContent = emojis[i % emojis.length];
+    f.style.left = Math.random() * 100 + "vw";
+    f.style.fontSize = (14 + Math.random() * 22) + "px";
+    f.style.animationDuration = (3 + Math.random() * 3) + "s";
+    f.style.animationDelay = Math.random() * 0.8 + "s";
+    document.body.appendChild(f);
+    setTimeout(() => f.remove(), 7000);
+  }
+  for (let i = 0; i < 14; i++) {
+    const b = document.createElement("span");
+    b.className = "burst";
+    b.textContent = "\u{1F49C}";
+    const angle = (Math.PI * 2 * i) / 14;
+    b.style.left = "50%";
+    b.style.top = "50%";
+    b.style.setProperty("--x", Math.cos(angle) * 160 + "px");
+    b.style.setProperty("--y", Math.sin(angle) * 160 + "px");
+    document.body.appendChild(b);
+    setTimeout(() => b.remove(), 1300);
+  }
+}
+
+function pick(section, next, onPick) {
+  section.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    showStep(next);
+    onPick(b);
+  }));
+}
+
+const movieEl = $("movie"), whenEl = $("when"), indiaEl = $("india"), movie2El = $("movie2");
+
+yesEl.addEventListener("click", () => {
+  document.querySelectorAll(".blob").forEach(b => b.classList.add("happy"));
+  document.querySelector("#movie .mascot").innerHTML = gif("couch.gif");
+  notify("Diva said YES to a date! Now picking a movie.");
+  showStep(movieEl);
+  confetti();
+});
+
+pick(movieEl, whenEl, b => {
+  movieChoice = b.dataset.pick;
+  document.querySelector("#when .mascot").innerHTML = gif("coffee.gif");
+  notify("Movie for 19 Dec: " + movieChoice);
+});
+pick(whenEl, indiaEl, b => {
+  timeChoice = b.dataset.pick;
+  document.querySelector("#india .mascot").innerHTML = gif("hearts.gif");
+  notify("Start time for 19 Dec: " + timeChoice);
+});
+indiaEl.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+  if (b.dataset.yes) {
+    notify("Diva wants a second date on Sun 20 Dec.");
+    showStep(movie2El);
+  } else {
+    notify("Diva said no to a second date (" + movieChoice + ", " + timeChoice + ").");
+    doneMsg.textContent = b.dataset.reply;
+    showStep(doneEl);
+  }
+}));
+pick(movie2El, doneEl, b => {
+  movie2Choice = b.dataset.pick;
+  document.querySelector("#done .mascot").innerHTML = gif("cheer.gif");
+  doneMsg.textContent = "Locked in, diva. Consider yourself my favourite plan. " + movieChoice + " (" + timeChoice + "), then " + movie2Choice + " on Sunday.";
+  notify("FULL PLAN - 19 Dec: " + movieChoice + " (" + timeChoice + "). 20 Dec morning: " + movie2Choice + ".");
+});
+</script>
+</body>
+</html>
